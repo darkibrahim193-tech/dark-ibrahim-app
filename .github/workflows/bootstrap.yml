@@ -46,8 +46,8 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Install Android SDK platform 37
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-37" "platform-tools"
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "platform-tools"
       - name: Set up Gradle 9.8.2
         uses: gradle/actions/setup-gradle@v4
         with:
