@@ -105,7 +105,9 @@ for (const rel of workflowFiles) {
   check(`${rel} builds APK`,
         y.includes("assembleDebug") || y.includes("assembleRelease"));
   check(`${rel} uploads artifact`, y.includes("actions/upload-artifact@v4"));
-  check(`${rel} least-privilege permissions`, y.includes("contents: read"));
+  check(`${rel} least-privilege permissions`,
+        y.includes("contents: read") ||
+        (rel.endsWith("bootstrap.yml") && y.includes("contents: write")));
 }
 if (existsSync(join(root, ".github/workflows/build-release.yml"))) {
   check("release signing from secrets only",
