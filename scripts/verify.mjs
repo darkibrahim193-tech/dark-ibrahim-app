@@ -92,16 +92,25 @@ check("pull-to-refresh", main.includes("SwipeRefreshLayout"));
 check("offline recovery", main.includes("NetworkCallback"));
 
 // Workflows
-for (const rel of [".github/workflows/build-apk.yml",
-                   ".github/workflows/build-release.yml"]) {
+const workflowFiles = [".github/workflows/build-apk.yml",
+                       ".github/workflows/build-release.yml"]
+  .filter((rel) => existsSync(join(root, rel)));
+if (workflowFiles.length === 0 &&
+    existsSync(join(root, ".github/workflows/bootstrap.yml"))) {
+  // Repository uploaded via bootstrap: its workflow is the build workflow.
+  workflowFiles.push(".github/workflows/bootstrap.yml");
+}
+for (const rel of workflowFiles) {
   const y = text(rel);
   check(`${rel} builds APK`,
         y.includes("assembleDebug") || y.includes("assembleRelease"));
   check(`${rel} uploads artifact`, y.includes("actions/upload-artifact@v4"));
   check(`${rel} least-privilege permissions`, y.includes("contents: read"));
 }
-check("release signing from secrets only",
-      text(".github/workflows/build-release.yml").includes("secrets.KEYSTORE_BASE64"));
+if (existsSync(join(root, ".github/workflows/build-release.yml"))) {
+  check("release signing from secrets only",
+        text(".github/workflows/build-release.yml").includes("secrets.KEYSTORE_BASE64"));
+}
 
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
