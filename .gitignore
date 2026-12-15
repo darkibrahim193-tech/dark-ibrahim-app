@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Capacitor / Android build output
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.apk
+*.aab
+
+# Signing — NEVER commit these
+*.keystore
+*.jks
+keystore.properties
+release-keystore*
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

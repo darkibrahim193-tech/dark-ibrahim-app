@@ -1,0 +1,19 @@
+<!-- ============================================================
+  DARK IBRAHIM PWA — one-time website integration
+  1) Copy everything in website-pwa/ into the ROOT of the website
+     repository (darkibrahim193-tech.github.io), keeping the
+     icons/ folder as it is. Do not rename the files.
+  2) Paste the lines below inside <head> ... </head> of index.html,
+     near the existing theme-color meta tag. Nothing else changes:
+     no section, text, or feature is touched.
+  3) Optionally add an install button anywhere in the page:
+       <button id="installAppBtn" hidden>Install App</button>
+     It stays hidden until the browser offers installation.
+============================================================= -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DARK IBRAHIM">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa-register.js" defer></script>
